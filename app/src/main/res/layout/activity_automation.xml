@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Automation (Accessibility)"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/textServiceStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Service status: unknown" />
+
+        <Button
+            android:id="@+id/btnEnableService"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Enable Sia in Accessibility Settings" />
+
+        <Button
+            android:id="@+id/btnReadScreen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Read current screen text" />
+
+        <Button
+            android:id="@+id/btnTapCenter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tap center of screen" />
+
+        <Button
+            android:id="@+id/btnSwipeUp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Swipe up" />
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Go back" />
+
+        <Button
+            android:id="@+id/btnHome"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Go home" />
+
+        <Button
+            android:id="@+id/btnRecents"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Open recents" />
+
+        <TextView
+            android:id="@+id/textScreenOutput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textIsSelectable="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/call_note" />
+
+    </LinearLayout>
+</ScrollView>
