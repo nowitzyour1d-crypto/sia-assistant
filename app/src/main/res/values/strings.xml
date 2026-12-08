@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sia</string>
+    <string name="accessibility_service_label">Sia Automation</string>
+    <string name="accessibility_service_description">Sia can read on-screen text and perform taps, swipes and navigation actions that you trigger from inside the Sia app.</string>
+    <string name="call_note">Honest note: this app cannot answer phone calls or talk to the person on the other side of a call. Android does not let normal apps listen to or inject call audio, so call answering is not included.</string>
+</resources>
