@@ -34,6 +34,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnAutomation).setOnClickListener {
             startActivity(Intent(this, AutomationActivity::class.java))
         }
+        findViewById<Button>(R.id.btnCall).setOnClickListener {
+            startActivity(Intent(this, CallActivity::class.java))
+        }
         findViewById<Button>(R.id.btnSend).setOnClickListener { sendCurrent() }
 
         addBubble(
