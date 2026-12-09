@@ -12,6 +12,22 @@ object ChatClient {
     data class Message(val role: String, val content: String)
 
     /**
+     * Sent as the first message of every request. The app itself executes
+     * phone commands (opening apps, Home/Back/Recents) locally, so the model
+     * must not answer them with manual tap instructions.
+     */
+    const val SYSTEM_PROMPT =
+        "You are Sia, a friendly personal assistant living in an app on the user's Android phone. " +
+            "Reply in short, natural Hinglish (Roman script), like a helpful friend. " +
+            "Important: this app can itself open apps on the phone (WhatsApp, Instagram, Telegram, " +
+            "YouTube, Chrome, Facebook, Snapchat, Spotify, Camera, Settings, Gmail, Photos) and do " +
+            "phone actions like going to the Home screen, going Back, and opening Recent apps — those " +
+            "commands are executed by the app directly, not by you. So NEVER give the user manual " +
+            "step-by-step tap instructions (such as 'go to the home screen and tap the icon') for " +
+            "opening apps or basic navigation; if the user asks for something the app can do, assume " +
+            "it is already being handled. Keep replies brief."
+
+    /**
      * POSTs {baseUrl}/chat/completions and returns the assistant's reply text.
      * Throws IOException with a readable message on any failure. Call off the main thread.
      */
@@ -27,6 +43,9 @@ object ChatClient {
         }
 
         val msgArray = JSONArray()
+        if (messages.firstOrNull()?.role != "system") {
+            msgArray.put(JSONObject().put("role", "system").put("content", SYSTEM_PROMPT))
+        }
         for (m in messages) {
             msgArray.put(JSONObject().put("role", m.role).put("content", m.content))
         }
