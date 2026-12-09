@@ -52,6 +52,16 @@ class MainActivity : AppCompatActivity() {
         inputMessage.text.clear()
         addBubble(text, fromUser = true)
 
+        // Phone commands (open an app, Home/Back/Recents) run locally and
+        // never go to the LLM.
+        val commandReply = CommandExecutor.handle(this, text)
+        if (commandReply != null) {
+            history.add(ChatClient.Message("user", text))
+            history.add(ChatClient.Message("assistant", commandReply))
+            addBubble(commandReply, fromUser = false)
+            return
+        }
+
         val apiKey = Prefs.apiKey(this)
         if (apiKey.isEmpty()) {
             addBubble("Pehle Settings mein apni API key daalo, phir main jawab de paungi.", fromUser = false)
