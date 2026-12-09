@@ -94,4 +94,44 @@ class SiaAccessibilityService : AccessibilityService() {
     fun goBack(): Boolean = performGlobalAction(GLOBAL_ACTION_BACK)
     fun goHome(): Boolean = performGlobalAction(GLOBAL_ACTION_HOME)
     fun goRecents(): Boolean = performGlobalAction(GLOBAL_ACTION_RECENTS)
+    fun openRecents(): Boolean = performGlobalAction(GLOBAL_ACTION_RECENTS)
+
+    /**
+     * Finds a node on the current screen whose text or content description
+     * contains [target] (case-insensitive) and clicks it — or its nearest
+     * clickable parent. Returns true if a click was performed.
+     */
+    fun tapByText(target: String): Boolean {
+        val needle = target.trim().lowercase()
+        if (needle.isEmpty()) return false
+        val root = rootInActiveWindow ?: return false
+        val match = findByText(root, needle) ?: return false
+        var node: AccessibilityNodeInfo? = match
+        while (node != null) {
+            if (node.isClickable) {
+                return node.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+            }
+            node = node.parent
+        }
+        return false
+    }
+
+    private fun findByText(
+        node: AccessibilityNodeInfo?,
+        needle: String
+    ): AccessibilityNodeInfo? {
+        if (node == null) return null
+        val text = node.text?.toString()?.lowercase()
+        val desc = node.contentDescription?.toString()?.lowercase()
+        if ((text != null && text.contains(needle)) ||
+            (desc != null && desc.contains(needle))
+        ) {
+            return node
+        }
+        for (i in 0 until node.childCount) {
+            val found = findByText(node.getChild(i), needle)
+            if (found != null) return found
+        }
+        return null
+    }
 }
