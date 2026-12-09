@@ -224,6 +224,19 @@ class CallActivity : AppCompatActivity() {
 
     private fun onHeard(text: String) {
         addLine("You: $text")
+
+        // Phone commands (open an app, Home/Back/Recents) run locally and
+        // never go to the LLM.
+        val commandReply = CommandExecutor.handle(this, text)
+        if (commandReply != null) {
+            history.add(ChatClient.Message("user", text))
+            history.add(ChatClient.Message("assistant", commandReply))
+            while (history.size > MAX_HISTORY) history.removeAt(0)
+            addLine("Sia: $commandReply")
+            speak(commandReply)
+            return
+        }
+
         val apiKey = Prefs.apiKey(this)
         if (apiKey.isEmpty()) {
             speak("Pehle Settings mein apni API key daalo, phir main jawab de paungi.")
